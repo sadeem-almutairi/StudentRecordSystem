@@ -9,87 +9,202 @@ package studentrecordsearch;
  * @author sadeem
  */
 public class PerformanceTest {
+
     public static void main(String[] args) {
 
-        // Define the array capacity
-        int capacity = 10000;
+        // Different input sizes for the experiment
 
-        // Create objects of both search systems
-        LinearSearchSystem linear = new LinearSearchSystem(capacity);
-        BinarySearchSystem binary = new BinarySearchSystem(capacity);
+        int[] inputSizes = {1000, 2000, 5000, 10000, 20000};
 
+        // Number of repetitions for each experiment
 
-        // Measure Linear Search System insertion time
-        long startLinearInsert = System.nanoTime();
+        int repetitions = 5;
 
-        // Insert students into Linear Search System
-        for (int i = 0; i < capacity; i++) {
-            Student s = new Student(i + 1, "Student" + (i + 1), "CS");
-            linear.insert(s);
-        }
-
-        long endLinearInsert = System.nanoTime();
-
-        // Calculate Linear Search insertion time
-        long linearInsertTime = endLinearInsert - startLinearInsert;
-
-
-        // Measure Binary Search System insertion time
-        long startBinaryInsert = System.nanoTime();
-
-        // Insert students into Binary Search System
-        for (int i = 0; i < capacity; i++) {
-            Student s = new Student(i + 1, "Student" + (i + 1), "CS");
-            binary.insert(s);
-        }
-
-        long endBinaryInsert = System.nanoTime();
-
-        // Calculate Binary Search insertion time
-        long binaryInsertTime = endBinaryInsert - startBinaryInsert;
-
-
-        // Define the student ID to search for
-        int searchID = 7500;
-
-
-        // Measure Linear Search System search time
-        long startLinearSearch = System.nanoTime();
-
-        // Search for the student using Linear Search
-        linear.search(searchID);
-
-        long endLinearSearch = System.nanoTime();
-
-        // Calculate Linear Search time
-        long linearSearchTime = endLinearSearch - startLinearSearch;
-
-
-        // Measure Binary Search System search time
-        long startBinarySearch = System.nanoTime();
-
-        // Search for the student using Binary Search
-        binary.search(searchID);
-
-        long endBinarySearch = System.nanoTime();
-
-        // Calculate Binary Search time
-        long binarySearchTime = endBinarySearch - startBinarySearch;
-
-
-        // Display the performance test results
         System.out.println("===== Performance Test =====");
 
-        // Display insertion times
-        System.out.println("\nInsertion Time:");
-        System.out.println("Linear Search System: " + linearInsertTime + " ns");
-        System.out.println("Binary Search System: " + binaryInsertTime + " ns");
+        // Table Header
 
-        // Display search times
-        System.out.println("\nSearch Time:");
-        System.out.println("Linear Search System: " + linearSearchTime + " ns");
-        System.out.println("Binary Search System: " + binarySearchTime + " ns");
+        System.out.println(
+
+                "\nInput Size | Linear Insert (ns) | Binary Insert (ns)"
+
+                        + " | Linear Search (ns) | Binary Search (ns)"
+
+        );
+
+        System.out.println(
+
+                "--------------------------------------------------------------------------------"
+
+        );
+
+        // Test every input size
+
+        for (int capacity : inputSizes) {
+
+            long totalLinearInsert = 0;
+
+            long totalBinaryInsert = 0;
+
+            long totalLinearSearch = 0;
+
+            long totalBinarySearch = 0;
+
+            // Repeat each experiment at least 5 times
+
+            for (int r = 0; r < repetitions; r++) {
+
+                // Create new systems for every repetition
+
+                LinearSearchSystem linear =
+
+                        new LinearSearchSystem(capacity);
+
+                BinarySearchSystem binary =
+
+                        new BinarySearchSystem(capacity);
+
+                /*
+
+                 * -------------------------
+
+                 * LINEAR INSERTION
+
+                 * -------------------------
+
+                 */
+
+                long startLinearInsert = System.nanoTime();
+
+                for (int i = 0; i < capacity; i++) {
+
+                    Student s =
+
+                            new Student(i + 1, "Student" + (i + 1), "CS");
+
+                    linear.insert(s);
+
+                }
+
+                long endLinearInsert = System.nanoTime();
+
+                totalLinearInsert +=
+
+                        (endLinearInsert - startLinearInsert);
+
+                /*
+
+                 * -------------------------
+
+                 * BINARY INSERTION
+
+                 * -------------------------
+
+                 */
+
+                long startBinaryInsert = System.nanoTime();
+
+                for (int i = 0; i < capacity; i++) {
+
+                    Student s =
+
+                            new Student(i + 1, "Student" + (i + 1), "CS");
+
+                    binary.insert(s);
+
+                }
+
+                long endBinaryInsert = System.nanoTime();
+
+                totalBinaryInsert +=
+
+                        (endBinaryInsert - startBinaryInsert);
+
+                /*
+
+                 * -------------------------
+
+                 * SEARCH
+
+                 * -------------------------
+
+                 */
+
+                // Search for an ID near the middle of the data
+
+                int searchID = capacity / 2;
+
+                // Linear Search
+
+                long startLinearSearch = System.nanoTime();
+
+                linear.search(searchID);
+
+                long endLinearSearch = System.nanoTime();
+
+                totalLinearSearch +=
+
+                        (endLinearSearch - startLinearSearch);
+
+                // Binary Search
+
+                long startBinarySearch = System.nanoTime();
+
+                binary.search(searchID);
+
+                long endBinarySearch = System.nanoTime();
+
+                totalBinarySearch +=
+
+                        (endBinarySearch - startBinarySearch);
+
+            }
+
+            /*
+
+             * Calculate average execution time
+
+             */
+
+            long averageLinearInsert =
+
+                    totalLinearInsert / repetitions;
+
+            long averageBinaryInsert =
+
+                    totalBinaryInsert / repetitions;
+
+            long averageLinearSearch =
+
+                    totalLinearSearch / repetitions;
+
+            long averageBinarySearch =
+
+                    totalBinarySearch / repetitions;
+
+            /*
+
+             * Display results
+
+             */
+
+            System.out.println(
+
+                    capacity + " | "
+
+                    + averageLinearInsert + " | "
+
+                    + averageBinaryInsert + " | "
+
+                    + averageLinearSearch + " | "
+
+                    + averageBinarySearch
+
+            );
+
+        }
 
     }
 
 }
+ 
