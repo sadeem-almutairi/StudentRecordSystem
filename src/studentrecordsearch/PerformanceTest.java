@@ -10,7 +10,7 @@ package studentrecordsearch;
  */
 public class PerformanceTest {
 
-    public static void main(String[] args) {
+    public static void runTests() {
 
         // Different input sizes for the experiment
 
@@ -23,20 +23,14 @@ public class PerformanceTest {
         System.out.println("===== Performance Test =====");
 
         // Table Header
+        System.out.printf("%-12s | %-20s | %-20s | %-20s | %-20s%n",
+        "Input Size",
+        "Linear Insert",
+        "Binary Insert",
+        "Linear Search",
+        "Binary Search");
 
-        System.out.println(
-
-                "\nInput Size | Linear Insert (ns) | Binary Insert (ns)"
-
-                        + " | Linear Search (ns) | Binary Search (ns)"
-
-        );
-
-        System.out.println(
-
-                "--------------------------------------------------------------------------------"
-
-        );
+        System.out.println("-----------------------------------------------------------------------------------------------");
 
         // Test every input size
 
@@ -56,13 +50,9 @@ public class PerformanceTest {
 
                 // Create new systems for every repetition
 
-                LinearSearchSystem linear =
+                LinearSearchSystem linear = new LinearSearchSystem(capacity);
 
-                        new LinearSearchSystem(capacity);
-
-                BinarySearchSystem binary =
-
-                        new BinarySearchSystem(capacity);
+                BinarySearchSystem binary = new BinarySearchSystem(capacity);
 
                 /*
 
@@ -77,20 +67,12 @@ public class PerformanceTest {
                 long startLinearInsert = System.nanoTime();
 
                 for (int i = 0; i < capacity; i++) {
-
-                    Student s =
-
-                            new Student(i + 1, "Student" + (i + 1), "CS");
-
+                    Student s = new Student(i + 1, "Student" + (i + 1), "CS");
                     linear.insert(s);
-
                 }
 
                 long endLinearInsert = System.nanoTime();
-
-                totalLinearInsert +=
-
-                        (endLinearInsert - startLinearInsert);
+                totalLinearInsert += (endLinearInsert - startLinearInsert);
 
                 /*
 
@@ -105,20 +87,12 @@ public class PerformanceTest {
                 long startBinaryInsert = System.nanoTime();
 
                 for (int i = 0; i < capacity; i++) {
-
-                    Student s =
-
-                            new Student(i + 1, "Student" + (i + 1), "CS");
-
+                    Student s = new Student(i + 1, "Student" + (i + 1), "CS");
                     binary.insert(s);
-
                 }
 
                 long endBinaryInsert = System.nanoTime();
-
-                totalBinaryInsert +=
-
-                        (endBinaryInsert - startBinaryInsert);
+                totalBinaryInsert += (endBinaryInsert - startBinaryInsert);
 
                 /*
 
@@ -131,32 +105,19 @@ public class PerformanceTest {
                  */
 
                 // Search for an ID near the middle of the data
-
                 int searchID = capacity / 2;
 
                 // Linear Search
-
                 long startLinearSearch = System.nanoTime();
-
                 linear.search(searchID);
-
                 long endLinearSearch = System.nanoTime();
-
-                totalLinearSearch +=
-
-                        (endLinearSearch - startLinearSearch);
+                totalLinearSearch += (endLinearSearch - startLinearSearch);
 
                 // Binary Search
-
                 long startBinarySearch = System.nanoTime();
-
                 binary.search(searchID);
-
                 long endBinarySearch = System.nanoTime();
-
-                totalBinarySearch +=
-
-                        (endBinarySearch - startBinarySearch);
+                totalBinarySearch += (endBinarySearch - startBinarySearch);
 
             }
 
@@ -166,41 +127,25 @@ public class PerformanceTest {
 
              */
 
-            long averageLinearInsert =
+            long averageLinearInsert = totalLinearInsert / repetitions;
 
-                    totalLinearInsert / repetitions;
+            long averageBinaryInsert = totalBinaryInsert / repetitions;
 
-            long averageBinaryInsert =
+            long averageLinearSearch = totalLinearSearch / repetitions;
 
-                    totalBinaryInsert / repetitions;
-
-            long averageLinearSearch =
-
-                    totalLinearSearch / repetitions;
-
-            long averageBinarySearch =
-
-                    totalBinarySearch / repetitions;
+            long averageBinarySearch = totalBinarySearch / repetitions;
 
             /*
 
              * Display results
 
              */
-
-            System.out.println(
-
-                    capacity + " | "
-
-                    + averageLinearInsert + " | "
-
-                    + averageBinaryInsert + " | "
-
-                    + averageLinearSearch + " | "
-
-                    + averageBinarySearch
-
-            );
+        System.out.printf("%-12d | %-20d | %-20d | %-20d | %-20d%n",
+        capacity,
+        averageLinearInsert,
+        averageBinaryInsert,
+        averageLinearSearch,
+        averageBinarySearch);
 
         }
 

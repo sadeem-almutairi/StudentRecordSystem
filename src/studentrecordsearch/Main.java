@@ -32,6 +32,7 @@ public class Main {
             System.out.println("3. Search using Binary Search");
             System.out.println("4. Display Unsorted Records");
             System.out.println("5. Display Sorted Records");
+            System.out.println("6. Run Performance Test");
             System.out.println("0. Exit");
 
             System.out.print("Enter your choice: ");
@@ -119,6 +120,11 @@ public class Main {
                     System.out.println("\nSorted Student Records:");
                     binary.display();
 
+                    break;
+                    
+                case 6:
+                    
+                    PerformanceTest.runTests();
                     break;
 
                 case 0:
