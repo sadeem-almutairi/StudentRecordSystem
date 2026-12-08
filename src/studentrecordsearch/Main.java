@@ -23,7 +23,7 @@ public class Main {
 
         int choice;
 
-        do { // still need preformance test
+        do {
 
             // Display the menu
             System.out.println("\n===== Student Record Search =====");
@@ -35,16 +35,19 @@ public class Main {
             System.out.println("6. Run Performance Test");
             System.out.println("0. Exit");
 
-            System.out.print("Enter your choice: ");
-            choice = input.nextInt();
+            choice = readInt(input, "Enter your choice: ");
 
             switch (choice) {
 
                 case 1: { // adding the student in both systems (linear and binary)
 
-                    System.out.print("Enter student ID: ");
-                    int id = input.nextInt();
-                    input.nextLine();
+                    int id = readInt(input, "Enter student ID: ");
+
+                    // Student IDs must be positive numbers
+                    if (id <= 0) {
+                        System.out.println("Invalid ID: the ID must be a positive number!");
+                        break;
+                    }
 
                     // Check for duplicate IDs
                     if (binary.search(id) != null) {
@@ -74,8 +77,7 @@ public class Main {
 
                 case 2: {
 
-                    System.out.print("Enter student ID: ");
-                    int id = input.nextInt();
+                    int id = readInt(input, "Enter student ID: ");
 
                     // Search using Linear Search
                     Student result = linear.search(id);
@@ -92,8 +94,7 @@ public class Main {
 
                 case 3: {
 
-                    System.out.print("Enter student ID: ");
-                    int id = input.nextInt();
+                    int id = readInt(input, "Enter student ID: ");
 
                     // Search using Binary Search
                     Student result = binary.search(id);
@@ -140,6 +141,24 @@ public class Main {
 
         } while (choice != 0);
 
+    }
+
+    // Read a whole number from the user.
+    // If the user types letters or symbols, show a message and ask again
+    private static int readInt(Scanner input, String message) {
+
+        System.out.print(message);
+
+        while (!input.hasNextInt()) {
+            input.nextLine(); // remove the invalid input
+            System.out.println("Invalid input: please enter a number!");
+            System.out.print(message);
+        }
+
+        int number = input.nextInt();
+        input.nextLine(); // remove the rest of the line
+
+        return number;
     }
     
 }
