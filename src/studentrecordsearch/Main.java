@@ -8,7 +8,7 @@ import java.util.Scanner;
 
 /**
  *
- * @author sadeem
+ * @author nouf
  */
 public class Main {
 

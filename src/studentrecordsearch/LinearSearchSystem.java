@@ -6,7 +6,7 @@ package studentrecordsearch;
 
 /**
  *
- * @author sadeem
+ * @author nouf
  */
 public class LinearSearchSystem {
     private Student[] arr;
